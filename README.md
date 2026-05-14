@@ -1,13 +1,14 @@
-# 📚 Book App - Layout & Nested Routes
+# 📚 Book App - Search and Filter Parameters
 
-In this stage, I implemented a consistent user interface using Nested Routes and a shared Layout component.
+This branch introduces advanced routing features to handle data filtering using URL Search Parameters.
 
-## 🚀 Key Improvements
+## 🚀 New Features Implemented
 
-*   **Shared Layout:** Created a `Layout` component that wraps all pages, ensuring the Header and Footer stay consistent during navigation.
-*   **Outlet Implementation:** Used the `<Outlet />` component from React Router to dynamically inject page content into the layout.
-*   **Active Navigation:** Replaced standard links with `<NavLink />` to provide visual feedback (bold text) for the active route.
-*   **Route Refactoring:** Organized `App.tsx` to use nested routing logic, making the code cleaner and more scalable.
+*   **URL Search Params:** Integrated `useSearchParams` to sync the application state with the URL query string.
+*   **Dynamic Filtering:** Users can filter the book list by title (text input) and category (dropdown menu).
+*   **Multi-criteria Filter:** The logic handles both search terms and categories simultaneously to refine results.
+*   **Persistent Navigation:** Since filters are stored in the URL, users can copy the link and share the exact filtered view.
 
-## 🛠️ Components Added
-- `components/Layout.tsx`: The master template of the application.
+## 🛠️ Hooks Used
+- `useSearchParams`: For managing the `?search=...&category=...` part of the URL.
+- `useState`: For local control of the input field before submission.

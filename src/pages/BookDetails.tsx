@@ -7,7 +7,8 @@ const BookDetails = () => {
     const books = [
         { id: '1', title: 'React Essentials', author: 'Alex Johnson' },
         { id: '2', title: 'TypeScript in Practice', author: 'Maria Garcia' },
-        { id: '3', title: 'Advanced Web Routing', author: 'Sam Wilson' }
+        { id: '3', title: 'Advanced Web Routing', author: 'Sam Wilson' },
+        { id: '4', title: 'Modern CSS Design', author: 'Emily Davis' }
     ]
 
     const book = books.find(book => book.id === bookId)
