@@ -1,14 +1,14 @@
-# 📚 Book App - Search and Filter Parameters
+# 📚 Book App - Side Effects & API Fetching
 
-This branch introduces advanced routing features to handle data filtering using URL Search Parameters.
+This branch implements real-time data fetching using external APIs and proper side-effect management with React hooks.
 
 ## 🚀 New Features Implemented
 
-*   **URL Search Params:** Integrated `useSearchParams` to sync the application state with the URL query string.
-*   **Dynamic Filtering:** Users can filter the book list by title (text input) and category (dropdown menu).
-*   **Multi-criteria Filter:** The logic handles both search terms and categories simultaneously to refine results.
-*   **Persistent Navigation:** Since filters are stored in the URL, users can copy the link and share the exact filtered view.
+*   **Asynchronous Data Fetching:** Utilized `fetch` inside a `useEffect` hook to bring dynamic information from an external API (PokeAPI acting as a mock bookstore backend).
+*   **Race Condition Protection:** Implemented a cleanup mechanism using a boolean flag (`ignore`) to ensure that slower out-of-order network responses don't corrupt the local UI state.
+*   **User Experience States:** Integrated multi-state rendering logic to handle `loading` indicators and explicit error messages (`Llibre no trobat`).
 
-## 🛠️ Hooks Used
-- `useSearchParams`: For managing the `?search=...&category=...` part of the URL.
-- `useState`: For local control of the input field before submission.
+## 🛠️ Concepts Applied
+- `useEffect` with a dependency array `[bookId]`.
+- Cleanup functions to discard unmounted asynchronous side effects.
+- Defensive conditional rendering.
