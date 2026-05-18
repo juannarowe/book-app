@@ -1,14 +1,15 @@
-# 📚 Book App - Side Effects & API Fetching
+# 📚 Book App - State Persistence with localStorage
 
-This branch implements real-time data fetching using external APIs and proper side-effect management with React hooks.
+This branch implements local state synchronization with the browser's storage to remember user preferences across sessions.
 
 ## 🚀 New Features Implemented
 
-*   **Asynchronous Data Fetching:** Utilized `fetch` inside a `useEffect` hook to bring dynamic information from an external API (PokeAPI acting as a mock bookstore backend).
-*   **Race Condition Protection:** Implemented a cleanup mechanism using a boolean flag (`ignore`) to ensure that slower out-of-order network responses don't corrupt the local UI state.
-*   **User Experience States:** Integrated multi-state rendering logic to handle `loading` indicators and explicit error messages (`Llibre no trobat`).
+*   **Persistent Preferences:** Added a "Preferred Category" selector that preserves user choice even after a page refresh or browser restart.
+*   **Dual-Effect Lifecycle Architecture:** 
+    *   One `useEffect` (empty dependency array) triggers on initialization to read data from `localStorage`.
+    *   A second `useEffect` (dependent on `preferredCategory`) dynamically writes updates back to `localStorage` when the state changes.
+*   **Data Housekeeping:** Programmed the effect to clean up and remove keys from `localStorage` if the user resets their preference back to "None" (`Cap`).
 
-## 🛠️ Concepts Applied
-- `useEffect` with a dependency array `[bookId]`.
-- Cleanup functions to discard unmounted asynchronous side effects.
-- Defensive conditional rendering.
+## 🛠️ Web APIs Used
+- `localStorage.getItem()`: Fetches saved preference values on mount.
+- `localStorage.setItem()` / `localStorage.removeItem()`: Manages local data updates based on user interaction.
